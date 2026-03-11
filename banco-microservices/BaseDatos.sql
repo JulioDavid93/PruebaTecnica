@@ -1,0 +1,27 @@
+-- ============================================
+-- BaseDatos.sql - Esquema Sistema Bancario
+-- Arquitectura Microservicios
+-- ============================================
+-- Con JPA ddl-auto: update las tablas se crean automáticamente.
+-- Este script es para creación manual o referencia del esquema.
+--
+-- Para ejecutar manualmente:
+-- 1. psql -U postgres -c "CREATE DATABASE banco_clientes;"
+-- 2. psql -U postgres -c "CREATE DATABASE banco_cuentas;"
+-- 3. psql -U postgres -d banco_clientes -f BaseDatos_clientes.sql
+-- 4. psql -U postgres -d banco_cuentas -f BaseDatos_cuentas.sql
+-- ============================================
+
+-- Archivo BaseDatos_clientes.sql (esquema banco_clientes):
+-- CREATE TABLE clientes (id BIGSERIAL PRIMARY KEY, cliente_id VARCHAR(50) UNIQUE NOT NULL,
+--   contrasena VARCHAR(255) NOT NULL, estado BOOLEAN NOT NULL, nombre VARCHAR(100) NOT NULL,
+--   genero VARCHAR(20), edad INTEGER, identificacion VARCHAR(20) UNIQUE NOT NULL,
+--   direccion VARCHAR(255), telefono VARCHAR(20));
+
+-- Archivo BaseDatos_cuentas.sql (esquema banco_cuentas):
+-- CREATE TABLE cuentas (id BIGSERIAL PRIMARY KEY, numero_cuenta VARCHAR(50) UNIQUE NOT NULL,
+--   tipo_cuenta VARCHAR(20) NOT NULL, saldo_inicial DECIMAL(19,2) NOT NULL,
+--   saldo_disponible DECIMAL(19,2) NOT NULL, estado BOOLEAN NOT NULL, cliente_id VARCHAR(50) NOT NULL);
+-- CREATE TABLE movimientos (id BIGSERIAL PRIMARY KEY, fecha TIMESTAMP NOT NULL,
+--   tipo_movimiento VARCHAR(20) NOT NULL, valor DECIMAL(19,2) NOT NULL, saldo DECIMAL(19,2) NOT NULL,
+--   cuenta_id BIGINT NOT NULL REFERENCES cuentas(id));
